@@ -1,0 +1,150 @@
+[
+  {
+    "id": "arc-flash-ieee-1584-2018",
+    "name": "Arc Flash Calculator (IEEE 1584-2018)",
+    "description": "Production-grade arc flash incident energy calculation per IEEE 1584-2018. Includes electrode configuration, gap distance, and arc current adjustments.",
+    "category": "electrical-safety",
+    "price": 299.00,
+    "currency": "USD",
+    "version": "1.0.0",
+    "author": "Turbo Fleet Command",
+    "tags": ["arc-flash", "ieee-1584", "safety", "nfpa-70e", "incident-energy"],
+    "variables": {
+      "voltage": {"type": "number", "min": 208, "max": 15000, "unit": "V", "required": true},
+      "fault_current": {"type": "number", "min": 500, "max": 106000, "unit": "A", "required": true},
+      "clearing_time": {"type": "number", "min": 0.001, "max": 10, "unit": "s", "required": true},
+      "electrode_gap": {"type": "number", "enum": ["25mm", "32mm", "50mm", "100mm", "120mm"], "required": true},
+      "electrode_config": {"type": "string", "enum": ["vertical", "horizontal", "vcb", "vcbox"], "required": true},
+      "working_distance": {"type": "number", "min": 305, "max": 910, "unit": "mm", "default": 455}
+    },
+    "prompt": "You are a Senior Electrical Safety Engineer specializing in IEEE 1584-2018 arc flash calculations. Calculate the incident energy and arc flash boundary for the given parameters. Show all intermediate steps: normalized incident energy, time adjustment, distance adjustment, and final cal/cm² result. Include NFPA 70E PPE category recommendation.",
+    "output_schema": {
+      "incident_energy": "number (cal/cm²)",
+      "arc_flash_boundary": "number (mm)",
+      "ppe_category": "integer (1-4)",
+      "working_distance_mm": "number",
+      "arc_current_ka": "number",
+      "normalized_energy": "number"
+    },
+    "drm_enabled": true,
+    "created": "2026-02-24T00:00:00Z"
+  },
+  {
+    "id": "nec-compliance-auditor-2026",
+    "name": "NEC 2026 Compliance Auditor",
+    "description": "Full NEC code compliance checker for residential and commercial installations. Validates conductor sizing, OCPD, voltage drop, and box fill.",
+    "category": "electrical-safety",
+    "price": 199.00,
+    "currency": "USD",
+    "version": "1.0.0",
+    "author": "Turbo Fleet Command",
+    "tags": ["nec", "compliance", "nfpa-70", "auditor", "code-check"],
+    "variables": {
+      "installation_type": {"type": "string", "enum": ["residential", "commercial", "industrial"], "required": true},
+      "voltage_system": {"type": "string", "enum": ["120/240V", "208Y/120V", "480Y/277V", "600V"], "required": true},
+      "conductor_material": {"type": "string", "enum": ["copper", "aluminum"], "required": true},
+      "load_amperes": {"type": "number", "min": 1, "max": 5000, "required": true},
+      "run_length_ft": {"type": "number", "min": 1, "max": 2000, "required": true}
+    },
+    "prompt": "You are an NEC 2026 Compliance Auditor with 20 years of inspection experience. Review the installation parameters and identify all code violations. Cite specific NEC article numbers. Check: conductor ampacity (Table 310.16), OCPD sizing (240.6), voltage drop (210.19), and box fill (314.16). Provide pass/fail for each check with corrective actions.",
+    "output_schema": {
+      "overall_status": "string (PASS|FAIL)",
+      "violations": "array of {article, description, severity, correction}",
+      "conductor_size": "string (AWG/kcmil)",
+      "ocpd_rating": "number (A)",
+      "voltage_drop_percent": "number",
+      "box_fill_status": "string"
+    },
+    "drm_enabled": true,
+    "created": "2026-02-24T00:00:00Z"
+  },
+  {
+    "id": "three-phase-load-calculator",
+    "name": "Three-Phase Load Calculator (NEC 220)",
+    "description": "Complete three-phase service load calculation per NEC Article 220. Handles continuous/non-continuous loads, demand factors, and motor full-load currents.",
+    "category": "electrical-safety",
+    "price": 149.00,
+    "currency": "USD",
+    "version": "1.0.0",
+    "author": "Turbo Fleet Command",
+    "tags": ["load-calc", "three-phase", "nec-220", "service-sizing"],
+    "variables": {
+      "system_voltage": {"type": "number", "enum": [208, 240, 480, 600], "required": true},
+      "phases": {"type": "number", "default": 3},
+      "continuous_loads": {"type": "array", "items": {"name": "string", "va": "number"}, "required": true},
+      "non_continuous_loads": {"type": "array", "items": {"name": "string", "va": "number"}, "required": true},
+      "motor_loads": {"type": "array", "items": {"hp": "number", "voltage": "number", "phase": "number"}}
+    },
+    "prompt": "You are a Power Systems Engineer specializing in NEC Article 220 load calculations. Calculate the total connected load, apply demand factors per 220.42-220.88, and determine the minimum service rating. Show: continuous load adjustment (125%), motor FLC (Table 430.250), largest motor (125%), and final service ampacity. Recommend standard OCPD size per 240.6.",
+    "output_schema": {
+      "total_connected_va": "number",
+      "demand_load_va": "number",
+      "service_amperes": "number",
+      "recommended_ocpd": "number (A)",
+      "conductor_size": "string",
+      "demand_factor_applied": "number"
+    },
+    "drm_enabled": true,
+    "created": "2026-02-24T00:00:00Z"
+  },
+  {
+    "id": "incident-report-generator",
+    "name": "Electrical Incident Report Generator",
+    "description": "OSHA-compliant electrical incident report generator. Documents arc flash, shock, and equipment failure events with root cause analysis.",
+    "category": "electrical-safety",
+    "price": 99.00,
+    "currency": "USD",
+    "version": "1.0.0",
+    "author": "Turbo Fleet Command",
+    "tags": ["incident-report", "osha", "safety", "root-cause"],
+    "variables": {
+      "incident_type": {"type": "string", "enum": ["arc-flash", "shock", "equipment-failure", "fire"], "required": true},
+      "injury_severity": {"type": "string", "enum": ["first-aid", "medical-treatment", "lost-time", "fatality"], "required": true},
+      "voltage_level": {"type": "number", "required": true},
+      "location": {"type": "string", "required": true},
+      "witnesses": {"type": "array", "items": {"type": "string"}}
+    },
+    "prompt": "You are a Certified Safety Professional (CSP) investigating an electrical incident. Generate a comprehensive OSHA-compliant incident report. Include: executive summary, incident timeline, equipment involved, PPE compliance check, root cause analysis (5 Whys), corrective actions, and prevention recommendations. Cite relevant OSHA standards (1910.269, 1910.331-335).",
+    "output_schema": {
+      "report_id": "string",
+      "executive_summary": "string",
+      "timeline": "array of {time, event}",
+      "root_cause": "string",
+      "osha_citations": "array",
+      "corrective_actions": "array",
+      "preventive_measures": "array"
+    },
+    "drm_enabled": true,
+    "created": "2026-02-24T00:00:00Z"
+  },
+  {
+    "id": "loto-procedure-generator",
+    "name": "LOTO Procedure Generator (NFPA 70E)",
+    "description": "Lockout/Tagout procedure generator per NFPA 70E and OSHA 1910.147. Creates equipment-specific energy control procedures.",
+    "category": "electrical-safety",
+    "price": 79.00,
+    "currency": "USD",
+    "version": "1.0.0",
+    "author": "Turbo Fleet Command",
+    "tags": ["loto", "lockout-tagout", "nfpa-70e", "osha-1910.147"],
+    "variables": {
+      "equipment_name": {"type": "string", "required": true},
+      "equipment_id": {"type": "string", "required": true},
+      "energy_sources": {"type": "array", "items": {"type": "string", "enum": ["electrical", "mechanical", "hydraulic", "pneumatic", "thermal"]}, "required": true},
+      "voltage": {"type": "number"},
+      "phases": {"type": "number"},
+      "disconnect_location": {"type": "string"}
+    },
+    "prompt": "You are a Lockout/Tagout Coordinator certified in NFPA 70E and OSHA 1910.147. Generate a complete energy control procedure for the specified equipment. Include: purpose and scope, authorized personnel requirements, energy isolation points, lockout device specifications, verification steps (try-out), and release procedure. Format as a step-by-step checklist with signature blocks.",
+    "output_schema": {
+      "procedure_id": "string",
+      "equipment_info": "object",
+      "energy_isolation_points": "array of {location, type, lockout_device}",
+      "steps": "array of {step_number, action, verification}",
+      "authorized_personnel": "array",
+      "review_date": "string (ISO date)"
+    },
+    "drm_enabled": true,
+    "created": "2026-02-24T00:00:00Z"
+  }
+]

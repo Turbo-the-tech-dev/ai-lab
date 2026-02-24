@@ -45,6 +45,8 @@ show_usage() {
     echo "  digest [date]       Generate/view daily tech digest"
     echo "  auto-doc <file>     Auto-generate documentation for a script"
     echo "  status              Show fleet health status"
+    echo "  marketplace         Electrician prompt marketplace"
+    echo "  electrician         Alias for marketplace"
     echo "  spy-radio           [Sick Vato] Activate underground mode"
     echo "  help                Show this help message"
     echo ""
@@ -52,6 +54,8 @@ show_usage() {
     echo "  deathstar query 'Explain the Three-Layer Pattern'"
     echo "  deathstar digest today"
     echo "  deathstar auto-doc service/automation/gemini_client.py"
+    echo "  deathstar marketplace --validate data/lore/electrical-safety/example_products.json"
+    echo "  deathstar electrician --list"
     echo "  deathstar spy-radio --scan"
     echo ""
 }
@@ -158,6 +162,14 @@ case "${1:-help}" in
         ;;
     status)
         cmd_status
+        ;;
+    marketplace)
+        shift
+        $PYTHON "$BASE_DIR/presentation/deathstar/commands/marketplace.sh" "$@"
+        ;;
+    electrician)
+        shift
+        $PYTHON "$BASE_DIR/presentation/deathstar/commands/marketplace.sh" "$@"
         ;;
     spy-radio)
         shift
