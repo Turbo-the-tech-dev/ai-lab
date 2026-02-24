@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+
+# Local config (NEVER commit keys)
+config.local.json
+*.local.json
+.env
+.env.local
+
+# Data (keep lore templates, not daily data)
+data/lore/daily/*.json
+data/storage/cache/*
+data/storage/state.json
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Termux
+.termux/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Encrypted/DRM
+*.enc
+licenses/
