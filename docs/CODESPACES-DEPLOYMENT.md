@@ -1,3 +1,11 @@
+# 🏛️ Imperial Intelligence Forge
+
+> **Classification:** Sovereign Repository
+> **Standard:** SRS-2026
+> **Generated:** 2026-02-24
+
+---
+
 # Imperial Codespaces Deployment Guide
 
 **By Order of Lord Vader**

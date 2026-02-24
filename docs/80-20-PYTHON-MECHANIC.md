@@ -1,3 +1,11 @@
+# 🏛️ Imperial Intelligence Forge
+
+> **Classification:** Sovereign Repository
+> **Standard:** SRS-2026
+> **Generated:** 2026-02-24
+
+---
+
 # The 80/20 Python Mechanic's Guide
 
 **AI Lab – High-Impact Automation with Minimal Code**
