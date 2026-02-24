@@ -1,0 +1,86 @@
+{
+  "name": "Darth Vader's AI Lab Empire",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {},
+    "ghcr.io/devcontainers/features/node:1": {}
+  },
+  "overrideFeatureInstallOrder": [
+    "ghcr.io/devcontainers/features/git",
+    "ghcr.io/devcontainers/features/github-cli",
+    "ghcr.io/devcontainers/features/python",
+    "ghcr.io/devcontainers/features/node"
+  ],
+  "postCreateCommand": "pip install -r requirements.txt --quiet 2>/dev/null || true && echo 'alias deathstar=\"cd /workspace/ai-lab && ./presentation/cli/deathstar.sh\"' >> ~/.bashrc && echo 'alias ai-lab=\"cd /workspace/ai-lab\"' >> ~/.bashrc && source ~/.bashrc && echo '' && echo '╔═══════════════════════════════════════════════════════╗' && echo '║   IMPERIAL CODESPACES – READY FOR SERVICE           ║' && echo '╚═══════════════════════════════════════════════════════╝' && echo '' && echo 'The Dark Side is strong with this Codespace...' && echo '╬ S V ╬ Stay sick, vato ╬ S V ╬' && echo ''",
+  "postStartCommand": "echo 'Welcome back, Commander. The Fleet awaits your orders.'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "github.copilot",
+        "github.copilot-chat",
+        "charliermarsh.ruff",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "eamodio.gitlens",
+        "github.vscode-pull-request-github"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.provider": "black",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit"
+        },
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter",
+          "editor.tabSize": 4
+        },
+        "[markdown]": {
+          "editor.tabSize": 2
+        },
+        "files.exclude": {
+          "**/__pycache__": true,
+          "**/*.pyc": true,
+          "**/.git": false
+        }
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/ai-lab,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace/ai-lab",
+  "mounts": [
+    "source=/workspace/ai-lab/data,target=/workspace/ai-lab/data,type=bind,consistency=cached"
+  ],
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Google Gemini API key for AI Lab"
+    },
+    "ANTHROPIC_API_KEY": {
+      "description": "Anthropic Claude API key"
+    },
+    "GITHUB_TOKEN": {
+      "description": "GitHub Personal Access Token"
+    }
+  },
+  "forwardPorts": [8000, 8080],
+  "portsAttributes": {
+    "8000": {
+      "label": "AI Lab API",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "Development Server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  }
+}
