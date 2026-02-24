@@ -20,7 +20,7 @@ NC='\033[0m'
 
 # Script directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BASE_DIR="$(dirname "$(dirname "$SCRIPT_DIR")")"
+BASE_DIR="$(dirname "$(dirname "$(dirname "$SCRIPT_DIR")")")"
 
 # Ensure Python path includes ai-lab
 export PYTHONPATH="$BASE_DIR:$PYTHONPATH"

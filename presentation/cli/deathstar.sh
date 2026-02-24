@@ -165,11 +165,11 @@ case "${1:-help}" in
         ;;
     marketplace)
         shift
-        $PYTHON "$BASE_DIR/presentation/deathstar/commands/marketplace.sh" "$@"
+        bash "$(dirname "$0")/../deathstar/commands/marketplace.sh" "$@"
         ;;
     electrician)
         shift
-        $PYTHON "$BASE_DIR/presentation/deathstar/commands/marketplace.sh" "$@"
+        bash "$(dirname "$0")/../deathstar/commands/marketplace.sh" "$@"
         ;;
     spy-radio)
         shift
